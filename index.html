@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f0e9" />
+    <title>Forma Studio — Idee in movimento</title>
+    <meta
+      name="description"
+      content="Forma Studio trasforma idee coraggiose in esperienze digitali memorabili."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: "DM Sans", sans-serif;
+      }
+
+      h1,
+      h2,
+      h3,
+      nav,
+      .eyebrow {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .title-line {
+        overflow: hidden;
+      }
+
+      .title-word {
+        display: block;
+      }
+
+      .trail-path {
+        fill: none;
+        stroke: #f27b50;
+        stroke-linecap: round;
+        stroke-width: 2;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body class="overflow-x-hidden bg-[#f2f0e9] text-[#171715] antialiased">
+    <!-- Schermata di caricamento -->
+    <div
+      id="loader"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-[#171715] text-[#f2f0e9]"
+      aria-label="Caricamento"
+      role="status"
+    >
+      <div class="text-center">
+        <p class="font-['Space_Grotesk'] text-2xl font-semibold tracking-tight">FORMA<span class="text-[#f27b50]">.</span></p>
+        <p class="mt-3 text-xs uppercase tracking-[0.3em] text-white/55">Idee in movimento</p>
+      </div>
+    </div>
+
+    <!-- Sezione 1: hero -->
+    <section id="home" class="relative min-h-screen overflow-hidden px-6 pb-12 pt-6 sm:px-10 lg:px-16">
+      <header class="relative z-10 flex items-center justify-between">
+        <a href="#home" class="font-['Space_Grotesk'] text-xl font-bold tracking-tight" aria-label="Forma Studio, home">
+          FORMA<span class="text-[#f27b50]">.</span>
+        </a>
+        <nav class="flex items-center gap-6 text-xs font-medium uppercase tracking-[0.14em] sm:gap-10">
+          <a class="transition-colors hover:text-[#e9693d]" href="#studio">Studio</a>
+          <a class="transition-colors hover:text-[#e9693d]" href="#progetti">Progetti</a>
+          <a class="group flex items-center gap-2" href="mailto:ciao@formastudio.it">
+            <span class="hidden transition-colors group-hover:text-[#e9693d] sm:inline">Parliamone</span>
+            <span class="grid size-9 place-items-center rounded-full border border-current transition-all group-hover:border-[#f27b50] group-hover:bg-[#f27b50] group-hover:text-white" aria-hidden="true">↗</span>
+            <span class="sr-only">Scrivici</span>
+          </a>
+        </nav>
+      </header>
+
+      <div class="relative mx-auto flex min-h-[calc(100vh-7rem)] max-w-[1440px] flex-col justify-center">
+        <p class="eyebrow mb-7 text-xs font-semibold uppercase tracking-[0.22em] text-black/50 sm:ml-[8%]">
+          Studio indipendente · Milano / Ovunque
+        </p>
+        <h1 class="font-['Space_Grotesk'] text-[clamp(4.4rem,14vw,13rem)] font-semibold uppercase leading-[0.79] tracking-[-0.09em]">
+          <span class="hero-word block">Facciamo</span>
+          <span class="hero-word block sm:ml-[12%]">idee<span class="text-[#f27b50]">.</span></span>
+          <span class="hero-word block sm:ml-[23%]">grandi</span>
+        </h1>
+        <div class="mt-10 flex flex-col gap-6 sm:ml-[58%] sm:mt-12 sm:max-w-sm">
+          <p class="max-w-xs text-base leading-relaxed text-black/65 sm:text-lg">
+            Progettiamo esperienze digitali dal carattere deciso, con curiosità e cura per ogni dettaglio.
+          </p>
+          <a href="#studio" class="group flex w-fit items-center gap-3 text-sm font-semibold">
+            Scopri il nostro mondo
+            <span class="grid size-9 place-items-center rounded-full bg-[#171715] text-white transition-transform group-hover:translate-x-1" aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="pointer-events-none absolute -right-8 top-[27%] hidden size-36 items-center justify-center rounded-full border border-[#f27b50]/50 text-center text-[10px] uppercase leading-relaxed tracking-[0.2em] text-[#e9693d] sm:flex lg:right-[6%]">
+          Idee vive<br />dal 2018
+        </div>
+      </div>
+      <div class="flex items-center justify-between border-t border-black/15 pt-4 text-[10px] uppercase tracking-[0.18em] text-black/45">
+        <span>Independent creative studio</span>
+        <span>Scroll to explore ↓</span>
+      </div>
+    </section>
+
+    <!-- Sezione 2: studio e tracciato -->
+    <section id="studio" class="relative isolate overflow-hidden bg-[#171715] px-6 py-28 text-[#f2f0e9] sm:px-10 sm:py-40 lg:px-16">
+      <svg
+        class="pointer-events-none absolute -right-16 top-0 -z-0 h-full w-[45%] opacity-90 sm:right-[6%] sm:w-[34%]"
+        viewBox="0 0 360 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path class="trail-path" d="M330 0 C60 130 60 220 250 280 S360 430 170 500 S20 670 220 740 S330 880 60 1000" />
+      </svg>
+      <div class="relative z-10 mx-auto max-w-[1440px]">
+        <p class="eyebrow mb-10 text-xs font-semibold uppercase tracking-[0.22em] text-white/45">01 / Il nostro approccio</p>
+        <h2 class="reveal-title max-w-5xl font-['Space_Grotesk'] text-[clamp(3.2rem,9vw,8.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.075em]">
+          <span class="title-line"><span class="title-word">La forma</span></span>
+          <span class="title-line text-[#f27b50]"><span class="title-word">segue</span></span>
+          <span class="title-line"><span class="title-word">l'idea.</span></span>
+        </h2>
+        <div class="mt-16 grid gap-8 sm:grid-cols-2 sm:gap-16 lg:ml-[33%] lg:mt-20">
+          <p class="max-w-md text-xl leading-relaxed text-white/85 sm:text-2xl">
+            Crediamo nelle idee che fanno fermare un secondo in più. Le trasformiamo in identità, storie e strumenti digitali.
+          </p>
+          <div class="max-w-sm text-sm leading-7 text-white/55 sm:pt-2">
+            <p>Uniamo strategia, design e tecnologia per dare a ogni progetto una voce riconoscibile. Niente formule preconfezionate: solo lavoro fatto insieme, con intenzione.</p>
+            <a href="mailto:ciao@formastudio.it" class="group mt-7 inline-flex items-center gap-3 border-b border-white/35 pb-2 text-sm text-white transition-colors hover:border-[#f27b50] hover:text-[#f27b50]">
+              Conosciamoci <span class="transition-transform group-hover:translate-x-1">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="mt-24 flex items-end justify-between border-t border-white/20 pt-5 text-[10px] uppercase tracking-[0.18em] text-white/45 sm:mt-36">
+          <span>Design with intent</span>
+          <span>Always in progress</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione 3: due progetti -->
+    <section id="progetti" class="px-6 py-28 sm:px-10 sm:py-36 lg:px-16">
+      <div class="mx-auto max-w-[1440px]">
+        <div class="mb-14 flex flex-col justify-between gap-6 sm:mb-20 sm:flex-row sm:items-end">
+          <div>
+            <p class="eyebrow mb-6 text-xs font-semibold uppercase tracking-[0.22em] text-black/50">02 / Progetti scelti</p>
+            <h2 class="reveal-title font-['Space_Grotesk'] text-[clamp(3rem,8vw,7.5rem)] font-medium uppercase leading-[0.88] tracking-[-0.075em]">
+              <span class="title-line"><span class="title-word">Lavori</span></span>
+              <span class="title-line"><span class="title-word">fatti bene.</span></span>
+            </h2>
+          </div>
+          <p class="max-w-xs text-sm leading-6 text-black/60 sm:pb-2">
+            Due storie diverse, una stessa voglia di creare qualcosa che resti.
+          </p>
+        </div>
+
+        <div class="grid gap-12 md:grid-cols-2 md:gap-8">
+          <a href="mailto:ciao@formastudio.it?subject=Progetto%20Natura" class="group block">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#d7d1c5]">
+              <img
+                src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85"
+                alt="Raggi di sole attraversano un paesaggio collinare al mattino"
+                class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                loading="lazy"
+              />
+              <span class="absolute left-5 top-5 rounded-full bg-[#f2f0e9] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em]">Identità · Digitale</span>
+              <span class="absolute bottom-5 right-5 grid size-12 place-items-center rounded-full bg-[#f2f0e9] text-xl transition-all group-hover:rotate-45 group-hover:bg-[#f27b50] group-hover:text-white" aria-hidden="true">↗</span>
+            </div>
+            <div class="flex items-start justify-between gap-4 pt-5">
+              <div>
+                <h3 class="font-['Space_Grotesk'] text-2xl font-medium tracking-tight sm:text-3xl">Natura in forma</h3>
+                <p class="mt-2 text-sm text-black/55">Una nuova energia per il vivere sostenibile.</p>
+              </div>
+              <span class="pt-2 text-xs text-black/45">2025</span>
+            </div>
+          </a>
+
+          <a href="mailto:ciao@formastudio.it?subject=Progetto%20Linea" class="group block md:mt-28">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#d7d1c5]">
+              <img
+                src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1400&q=85"
+                alt="Interno luminoso con tavolo da lavoro e composizione essenziale"
+                class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                loading="lazy"
+              />
+              <span class="absolute left-5 top-5 rounded-full bg-[#f2f0e9] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em]">Strategia · Web</span>
+              <span class="absolute bottom-5 right-5 grid size-12 place-items-center rounded-full bg-[#f2f0e9] text-xl transition-all group-hover:rotate-45 group-hover:bg-[#f27b50] group-hover:text-white" aria-hidden="true">↗</span>
+            </div>
+            <div class="flex items-start justify-between gap-4 pt-5">
+              <div>
+                <h3 class="font-['Space_Grotesk'] text-2xl font-medium tracking-tight sm:text-3xl">Linea quotidiana</h3>
+                <p class="mt-2 text-sm text-black/55">Oggetti essenziali, pensati per durare.</p>
+              </div>
+              <span class="pt-2 text-xs text-black/45">2024</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#171715] px-6 py-12 text-[#f2f0e9] sm:px-10 sm:py-16 lg:px-16">
+      <div class="mx-auto max-w-[1440px]">
+        <p class="eyebrow text-xs uppercase tracking-[0.2em] text-white/45">Hai un'idea in testa?</p>
+        <a href="mailto:ciao@formastudio.it" class="group mt-5 flex items-center justify-between gap-4 border-b border-white/25 pb-8 transition-colors hover:border-[#f27b50]">
+          <span class="font-['Space_Grotesk'] text-[clamp(2.5rem,8vw,7rem)] font-medium uppercase leading-none tracking-[-0.07em] transition-colors group-hover:text-[#f27b50]">Facciamola.</span>
+          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-[#f27b50] text-xl text-[#171715] transition-transform group-hover:rotate-45 sm:size-16" aria-hidden="true">↗</span>
+        </a>
+        <div class="mt-8 flex flex-col justify-between gap-6 text-xs text-white/55 sm:flex-row sm:items-end">
+          <div>
+            <a href="#home" class="font-['Space_Grotesk'] text-lg font-semibold text-white">FORMA<span class="text-[#f27b50]">.</span></a>
+            <p class="mt-2">Studio creativo indipendente · Milano, Italia</p>
+          </div>
+          <div class="flex gap-6 uppercase tracking-[0.12em]">
+            <a class="transition-colors hover:text-[#f27b50]" href="mailto:ciao@formastudio.it">Email</a>
+            <a class="transition-colors hover:text-[#f27b50]" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+          </div>
+          <p>© 2025 Forma Studio</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+
+      // I titoli si animano ogni volta che rientrano nella viewport.
+      gsap.utils.toArray(".reveal-title").forEach((title) => {
+        gsap.fromTo(
+          title.querySelectorAll(".title-word"),
+          { yPercent: 110, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 0.85,
+            stagger: 0.12,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: title,
+              start: "top 82%",
+              toggleActions: "restart none restart none",
+            },
+          },
+        );
+      });
+
+      // Lo scrub segue lo scroll e cancella il tratto tornando indietro.
+      gsap.fromTo(
+        ".trail-path",
+        { drawSVG: "0%" },
+        {
+          drawSVG: "100%",
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#studio",
+            start: "top 70%",
+            end: "bottom 75%",
+            scrub: 1,
+          },
+        },
+      );
+
+      // L'intro parte dopo tre secondi dal caricamento completo.
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          gsap.to("#loader", {
+            autoAlpha: 0,
+            duration: 0.6,
+            onComplete: () => document.querySelector("#loader").remove(),
+          });
+          gsap.from(".hero-word", {
+            yPercent: 110,
+            autoAlpha: 0,
+            duration: 0.9,
+            stagger: 0.14,
+            ease: "power3.out",
+          });
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>
